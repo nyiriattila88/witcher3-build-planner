@@ -137,7 +137,7 @@ export const MUTATIONS = {
     requires: ['piercing-cold', 'bloodbath'],
     grid: [1, 1],
     description:
-      'Increases attack power and sign intensity by 30% for every enemy you face (for 30 seconds). After the buff expires, decreases them by 10% for every enemy, for another 30 seconds.',
+      'Increases attack power and sign intensity by 10% for every enemy you face (for 30 seconds). After the buff expires, decreases them by 5% for every enemy, up to 25%, for another 30 seconds.',
   },
   bloodbath: {
     name: 'Bloodbath',
@@ -162,7 +162,7 @@ export const MUTATIONS = {
     cost: 5,
     requires: ['euphoria'],
     grid: [4, 3],
-    description: 'Each adrenaline point decreases damage received by 15%.',
+    description: 'Each adrenaline point decreases damage received by 10%.',
   },
   'cat-eyes': {
     name: 'Cat Eyes',
@@ -171,7 +171,7 @@ export const MUTATIONS = {
     requires: ['euphoria', 'bloodbath'],
     grid: [3, 1],
     description:
-      'Crossbow damage increases by 116, crit chance by 20%. Bolts pierce, knock down or stun. If enemies are at full health, they lose 30% from bolt shot.',
+      'Crossbow damage increases by 66, crit chance by 20%. Bolts pierce, knock down or stun. If enemies are at full health, they lose 30% from bolt shot.',
   },
   metamorphosis: {
     name: 'Metamorphosis',

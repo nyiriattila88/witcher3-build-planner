@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.15.0 - 2026-12-05
+
+- The skills and mutations follow patch 5.02, and the header shows game version 5.02.
+- Every Signs skill gives 0.25/s Stamina regeneration in combat per rank instead of 0.5/s.
+- Catalyst raises Aard and Igni intensity by 20%, 40% or 60% against enemies inside Yrden, and
+  Sustained Glyphs adds 2, 4 or 6 seconds to Sign duration. Rank 1 is the game's value, ranks 2 and 3
+  follow it in equal steps until they are read from the game.
+- Acquired Tolerance reads the way the 5.02 tooltip does: every learned recipe adds half a point of
+  maximum Toxicity, level 1 recipes from rank 1, levels 1 and 2 from rank 2 and every level from rank 3.
+  The planner already counted it this way.
+- Adrenaline Rush raises attack power and Sign intensity by 10% per enemy instead of 30%, and the
+  weakness after it is 5% per enemy, at most 25%.
+- Cat Eyes adds 66 crossbow damage instead of 116, and Mutated Skin lowers the damage taken by 10% per
+  Adrenaline Point instead of 15%. Piercing Cold and Magic Sensibilities were weakened too, their texts
+  carry no numbers and stay as they were.
+- Still to come: 5.02 also reworded Delayed Recovery, which now works with decoctions too, Sunder Armor,
+  which now lowers resistance with every attack, Crippling Strike, Poison Blades, Potent Sting and
+  Active Shield. Their texts stay as in 5.01 until the new wording is read from the game.
+
 ## 2.14.3 - 2026-10-18
 
 - Griffin School Techniques shows the Stamina regeneration it gives per piece of Medium Armor, 0.2/s,

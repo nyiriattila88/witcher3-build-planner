@@ -206,166 +206,166 @@ export const SKILL_TREES: readonly SkillTreeData[] = [
   },
   {
     tree: 'Signs',
-    bonus: { stat: 'Stamina regeneration in combat', perRank: 0.5, unit: '/s' },
+    bonus: { stat: 'Stamina regeneration in combat', perRank: 0.25, unit: '/s' },
     skills: [
       {
         name: 'Far-reaching Aard',
         ranks: [
-          "Increases Aard's range by 1 yard.\nStamina regeneration in combat: +0.5/s",
-          "Increases Aard's range by 2 yards.\nStamina regeneration in combat: +1/s",
-          "Increases Aard's range by 3 yards.\nStamina regeneration in combat: +1.5/s",
+          "Increases Aard's range by 1 yard.\nStamina regeneration in combat: +0.25/s",
+          "Increases Aard's range by 2 yards.\nStamina regeneration in combat: +0.5/s",
+          "Increases Aard's range by 3 yards.\nStamina regeneration in combat: +0.75/s",
         ],
       },
       {
         name: 'Melt Armor',
         ranks: [
-          'Damage dealt by Igni also reduces Armor. Reduction amount increases with skill level. Increases Burn chance by 10%.\nStamina regeneration in combat: +0.5/s',
-          'Damage dealt by Igni also reduces Armor. Reduction amount increases with skill level. Increases Burn chance by 20%.\nStamina regeneration in combat: +1/s',
-          'Damage dealt by Igni also reduces Armor. Reduction amount increases with skill level. Increases Burn chance by 30%.\nStamina regeneration in combat: +1.5/s',
+          'Damage dealt by Igni also reduces Armor. Reduction amount increases with skill level. Increases Burn chance by 10%.\nStamina regeneration in combat: +0.25/s',
+          'Damage dealt by Igni also reduces Armor. Reduction amount increases with skill level. Increases Burn chance by 20%.\nStamina regeneration in combat: +0.5/s',
+          'Damage dealt by Igni also reduces Armor. Reduction amount increases with skill level. Increases Burn chance by 30%.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Sustained Glyphs',
         ranks: [
-          'Increases Sign duration by 5 seconds and area of effect by 10%. Increases the number of alternate mode charges by 2 and number of standard mode traps by 1.\nStamina regeneration in combat: +0.5/s',
-          'Increases Sign duration by 10 seconds and area of effect by 20%. Increases the number of alternate mode charges by 4 and number of standard mode traps by 2.\nStamina regeneration in combat: +1/s',
-          'Increases Sign duration by 15 seconds and area of effect by 30%. Increases the number of alternate mode charges by 6 and number of standard mode traps by 3.\nStamina regeneration in combat: +1.5/s',
+          'Increases Sign duration by 2 seconds and area of effect by 10%. Increases the number of alternate mode charges by 2 and number of standard mode traps by 1.\nStamina regeneration in combat: +0.25/s',
+          'Increases Sign duration by 4 seconds and area of effect by 20%. Increases the number of alternate mode charges by 4 and number of standard mode traps by 2.\nStamina regeneration in combat: +0.5/s',
+          'Increases Sign duration by 6 seconds and area of effect by 30%. Increases the number of alternate mode charges by 6 and number of standard mode traps by 3.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Exploding Shield',
         ranks: [
-          'Whenever Quen shield breaks, it pushes enemies back. Push-back strength increases with skill level. Reflects 10% of absorbed damage back to the attacker.\nStamina regeneration in combat: +0.5/s',
-          'Whenever Quen shield breaks, it pushes enemies back. Push-back strength increases with skill level. Reflects 20% of absorbed damage back to the attacker.\nStamina regeneration in combat: +1/s',
-          'Whenever Quen shield breaks, it pushes enemies back. Push-back strength increases with skill level. Reflects 30% of absorbed damage back to the attacker.\nStamina regeneration in combat: +1.5/s',
+          'Whenever Quen shield breaks, it pushes enemies back. Push-back strength increases with skill level. Reflects 10% of absorbed damage back to the attacker.\nStamina regeneration in combat: +0.25/s',
+          'Whenever Quen shield breaks, it pushes enemies back. Push-back strength increases with skill level. Reflects 20% of absorbed damage back to the attacker.\nStamina regeneration in combat: +0.5/s',
+          'Whenever Quen shield breaks, it pushes enemies back. Push-back strength increases with skill level. Reflects 30% of absorbed damage back to the attacker.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Delusion',
         ranks: [
+          'Target does not move towards Geralt while Axii is being cast. Increases the effectiveness of Axii in conversations.\nStamina regeneration in combat: +0.25/s',
           'Target does not move towards Geralt while Axii is being cast. Increases the effectiveness of Axii in conversations.\nStamina regeneration in combat: +0.5/s',
-          'Target does not move towards Geralt while Axii is being cast. Increases the effectiveness of Axii in conversations.\nStamina regeneration in combat: +1/s',
-          'Target does not move towards Geralt while Axii is being cast. Increases the effectiveness of Axii in conversations.\nStamina regeneration in combat: +1.5/s',
+          'Target does not move towards Geralt while Axii is being cast. Increases the effectiveness of Axii in conversations.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Aard Sweep',
         ranks: [
-          'Alternate Sign mode: Aard strikes down all opponents within a certain radius. Reduces knock-down chance by 21%.\nStamina regeneration in combat: +0.5/s',
-          'Alternate Sign mode: Aard strikes down all opponents within a certain radius. Reduces knock-down chance by 17%.\nStamina regeneration in combat: +1/s',
-          'Alternate Sign mode: Aard strikes down all opponents within a certain radius.\nStamina regeneration in combat: +1.5/s',
+          'Alternate Sign mode: Aard strikes down all opponents within a certain radius. Reduces knock-down chance by 21%.\nStamina regeneration in combat: +0.25/s',
+          'Alternate Sign mode: Aard strikes down all opponents within a certain radius. Reduces knock-down chance by 17%.\nStamina regeneration in combat: +0.5/s',
+          'Alternate Sign mode: Aard strikes down all opponents within a certain radius.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Fire Stream',
         ranks: [
-          'Emits a continuous stream of fire that damages enemies.\nStamina regeneration in combat: +0.5/s',
-          'Emits a continuous stream of fire that damages enemies. Stamina cost reduced by 25%.\nStamina regeneration in combat: +1/s',
-          'Emits a continuous stream of fire that damages enemies. Stamina cost reduced by 50%.\nStamina regeneration in combat: +1.5/s',
+          'Emits a continuous stream of fire that damages enemies.\nStamina regeneration in combat: +0.25/s',
+          'Emits a continuous stream of fire that damages enemies. Stamina cost reduced by 25%.\nStamina regeneration in combat: +0.5/s',
+          'Emits a continuous stream of fire that damages enemies. Stamina cost reduced by 50%.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Magic Trap',
         ranks: [
-          'Releases a magic discharge that damages and slows enemies within a 14-yard radius.\nStamina regeneration in combat: +0.5/s',
-          'Releases a magic discharge that damages and slows enemies within a 14-yard radius. Damage increased by 25%.\nStamina regeneration in combat: +1/s',
-          'Releases a magic discharge that damages and slows enemies within a 14-yard radius. Damage increased by 50%.\nStamina regeneration in combat: +1.5/s',
+          'Releases a magic discharge that damages and slows enemies within a 14-yard radius.\nStamina regeneration in combat: +0.25/s',
+          'Releases a magic discharge that damages and slows enemies within a 14-yard radius. Damage increased by 25%.\nStamina regeneration in combat: +0.5/s',
+          'Releases a magic discharge that damages and slows enemies within a 14-yard radius. Damage increased by 50%.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Active Shield',
         ranks: [
-          'Creates an active shield. Maintaining and blocking with it drains Stamina by 100%. Damage absorbed by the shield restores Vitality.\nStamina regeneration in combat: +0.5/s',
-          'Creates an active shield. Maintaining and blocking with it drains Stamina by 50%. Damage absorbed by the shield restores Vitality.\nStamina regeneration in combat: +1/s',
-          'Creates an active shield. Maintaining and blocking with it does not drain Stamina. Damage absorbed by the shield restores Vitality.\nStamina regeneration in combat: +1.5/s',
+          'Creates an active shield. Maintaining and blocking with it drains Stamina by 100%. Damage absorbed by the shield restores Vitality.\nStamina regeneration in combat: +0.25/s',
+          'Creates an active shield. Maintaining and blocking with it drains Stamina by 50%. Damage absorbed by the shield restores Vitality.\nStamina regeneration in combat: +0.5/s',
+          'Creates an active shield. Maintaining and blocking with it does not drain Stamina. Damage absorbed by the shield restores Vitality.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Puppet Master',
         ranks: [
-          'A targeted enemy briefly becomes an ally that deals 20% more damage.\nStamina regeneration in combat: +0.5/s',
-          'A targeted enemy briefly becomes an ally that deals 40% more damage.\nStamina regeneration in combat: +1/s',
-          'A targeted enemy briefly becomes an ally that deals 60% more damage.\nStamina regeneration in combat: +1.5/s',
+          'A targeted enemy briefly becomes an ally that deals 20% more damage.\nStamina regeneration in combat: +0.25/s',
+          'A targeted enemy briefly becomes an ally that deals 40% more damage.\nStamina regeneration in combat: +0.5/s',
+          'A targeted enemy briefly becomes an ally that deals 60% more damage.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Supercharged Glyphs',
         ranks: [
-          'Enemies under the influence of Yrden lose 10 Vitality or Essence per second. Damage scales with enemy level and Sign intensity.\nStamina regeneration in combat: +0.5/s',
-          'Enemies under the influence of Yrden lose 20 Vitality or Essence per second. Damage scales with enemy level and Sign intensity.\nStamina regeneration in combat: +1/s',
-          'Enemies under the influence of Yrden lose 30 Vitality or Essence per second. Damage scales with enemy level and Sign intensity.\nStamina regeneration in combat: +1.5/s',
+          'Enemies under the influence of Yrden lose 10 Vitality or Essence per second. Damage scales with enemy level and Sign intensity.\nStamina regeneration in combat: +0.25/s',
+          'Enemies under the influence of Yrden lose 20 Vitality or Essence per second. Damage scales with enemy level and Sign intensity.\nStamina regeneration in combat: +0.5/s',
+          'Enemies under the influence of Yrden lose 30 Vitality or Essence per second. Damage scales with enemy level and Sign intensity.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Shockwave',
         ranks: [
-          'Increases damage dealt by Aard by 1% of current Vitality.\nStamina regeneration in combat: +0.5/s',
-          'Increases damage dealt by Aard by 2% of current Vitality.\nStamina regeneration in combat: +1/s',
-          'Increases damage dealt by Aard by 3% of current Vitality.\nStamina regeneration in combat: +1.5/s',
+          'Increases damage dealt by Aard by 1% of current Vitality.\nStamina regeneration in combat: +0.25/s',
+          'Increases damage dealt by Aard by 2% of current Vitality.\nStamina regeneration in combat: +0.5/s',
+          'Increases damage dealt by Aard by 3% of current Vitality.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Domination',
         ranks: [
-          'Axii can influence two targets simultaneously, but the effect is 50% weaker.\nStamina regeneration in combat: +0.5/s',
-          'Axii can influence two targets simultaneously, but the effect is 25% weaker.\nStamina regeneration in combat: +1/s',
-          'Axii can influence two targets simultaneously.\nStamina regeneration in combat: +1.5/s',
+          'Axii can influence two targets simultaneously, but the effect is 50% weaker.\nStamina regeneration in combat: +0.25/s',
+          'Axii can influence two targets simultaneously, but the effect is 25% weaker.\nStamina regeneration in combat: +0.5/s',
+          'Axii can influence two targets simultaneously.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Catalyst',
         ranks: [
-          'Increases Aard and Igni intensity by 30% against enemies inside Yrden.\nStamina regeneration in combat: +0.5/s',
-          'Increases Aard and Igni intensity by 60% against enemies inside Yrden.\nStamina regeneration in combat: +1/s',
-          'Increases Aard and Igni intensity by 90% against enemies inside Yrden.\nStamina regeneration in combat: +1.5/s',
+          'Increases Aard and Igni intensity by 20% against enemies inside Yrden.\nStamina regeneration in combat: +0.25/s',
+          'Increases Aard and Igni intensity by 40% against enemies inside Yrden.\nStamina regeneration in combat: +0.5/s',
+          'Increases Aard and Igni intensity by 60% against enemies inside Yrden.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Fortify Signs',
         ranks: [
-          'Increases the duration of Yrden, Quen, and Axii by 20%.\nStamina regeneration in combat: +0.5/s',
-          'Increases the duration of Yrden, Quen, and Axii by 40%.\nStamina regeneration in combat: +1/s',
-          'Increases the duration of Yrden, Quen, and Axii by 60%.\nStamina regeneration in combat: +1.5/s',
+          'Increases the duration of Yrden, Quen, and Axii by 20%.\nStamina regeneration in combat: +0.25/s',
+          'Increases the duration of Yrden, Quen, and Axii by 40%.\nStamina regeneration in combat: +0.5/s',
+          'Increases the duration of Yrden, Quen, and Axii by 60%.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Chain Reaction',
         ranks: [
-          'Casting a Sign increases the intensity of the next different Sign by 5%. Stacks up to 5 times.\nStamina regeneration in combat: +0.5/s',
-          'Casting a Sign increases the intensity of the next different Sign by 10%. Stacks up to 5 times.\nStamina regeneration in combat: +1/s',
-          'Casting a Sign increases the intensity of the next different Sign by 15%. Stacks up to 5 times.\nStamina regeneration in combat: +1.5/s',
+          'Casting a Sign increases the intensity of the next different Sign by 5%. Stacks up to 5 times.\nStamina regeneration in combat: +0.25/s',
+          'Casting a Sign increases the intensity of the next different Sign by 10%. Stacks up to 5 times.\nStamina regeneration in combat: +0.5/s',
+          'Casting a Sign increases the intensity of the next different Sign by 15%. Stacks up to 5 times.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Focus',
         ranks: [
-          'Adrenaline increases Sign intensity by 10% per Adrenaline Point.\nStamina regeneration in combat: +0.5/s',
-          'Adrenaline increases Sign intensity by 20% per Adrenaline Point.\nStamina regeneration in combat: +1/s',
-          'Adrenaline increases Sign intensity by 30% per Adrenaline Point.\nStamina regeneration in combat: +1.5/s',
+          'Adrenaline increases Sign intensity by 10% per Adrenaline Point.\nStamina regeneration in combat: +0.25/s',
+          'Adrenaline increases Sign intensity by 20% per Adrenaline Point.\nStamina regeneration in combat: +0.5/s',
+          'Adrenaline increases Sign intensity by 30% per Adrenaline Point.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Sidestep',
         ranks: [
-          'After a successful dodge or roll, reduces the Stamina cost for the next Sign cast by 20%.\nStamina regeneration in combat: +0.5/s',
-          'After a successful dodge or roll, reduces the Stamina cost for the next Sign cast by 40%.\nStamina regeneration in combat: +1/s',
-          'After a successful dodge or roll, reduces the Stamina cost for the next Sign cast by 60%.\nStamina regeneration in combat: +1.5/s',
+          'After a successful dodge or roll, reduces the Stamina cost for the next Sign cast by 20%.\nStamina regeneration in combat: +0.25/s',
+          'After a successful dodge or roll, reduces the Stamina cost for the next Sign cast by 40%.\nStamina regeneration in combat: +0.5/s',
+          'After a successful dodge or roll, reduces the Stamina cost for the next Sign cast by 60%.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Aftershock',
         ranks: [
+          'Casting any Sign deals magic damage within a small radius. Damage increase with skill level and Sign intensity.\nStamina regeneration in combat: +0.25/s',
           'Casting any Sign deals magic damage within a small radius. Damage increase with skill level and Sign intensity.\nStamina regeneration in combat: +0.5/s',
-          'Casting any Sign deals magic damage within a small radius. Damage increase with skill level and Sign intensity.\nStamina regeneration in combat: +1/s',
-          'Casting any Sign deals magic damage within a small radius. Damage increase with skill level and Sign intensity.\nStamina regeneration in combat: +1.5/s',
+          'Casting any Sign deals magic damage within a small radius. Damage increase with skill level and Sign intensity.\nStamina regeneration in combat: +0.75/s',
         ],
       },
       {
         name: 'Resonance',
         ranks: [
-          'After casting a Sign, the next three melee attacks deal additional damage equal to 10% sign intensity.\nStamina regeneration in combat: +0.5/s',
-          'After casting a Sign, the next three melee attacks deal additional damage equal to 20% sign intensity.\nStamina regeneration in combat: +1/s',
-          'After casting a Sign, the next three melee attacks deal additional damage equal to 30% sign intensity.\nStamina regeneration in combat: +1.5/s',
+          'After casting a Sign, the next three melee attacks deal additional damage equal to 10% sign intensity.\nStamina regeneration in combat: +0.25/s',
+          'After casting a Sign, the next three melee attacks deal additional damage equal to 20% sign intensity.\nStamina regeneration in combat: +0.5/s',
+          'After casting a Sign, the next three melee attacks deal additional damage equal to 30% sign intensity.\nStamina regeneration in combat: +0.75/s',
         ],
       },
     ],
@@ -449,9 +449,9 @@ export const SKILL_TREES: readonly SkillTreeData[] = [
       {
         name: 'Acquired Tolerance',
         ranks: [
-          'Every learned alchemical recipe increases maximum Toxicity by 1.\nPotion duration time and bomb damage: +2%',
-          'Every learned alchemical recipe increases maximum Toxicity by 2.\nPotion duration time and bomb damage: +4%',
-          'Every learned alchemical recipe increases maximum Toxicity by 3.\nPotion duration time and bomb damage: +6%',
+          'Every learned level 1 alchemical recipe increases maximum Toxicity by 0.5.\nPotion duration time and bomb damage: +2%',
+          'Every learned level 1 and 2 alchemical recipe increases maximum Toxicity by 0.5.\nPotion duration time and bomb damage: +4%',
+          'Every learned level 1, 2 and 3 alchemical recipe increases maximum Toxicity by 0.5.\nPotion duration time and bomb damage: +6%',
         ],
       },
       {

@@ -489,6 +489,7 @@ describe('Build name', () => {
       '\u{1F469}\u200D\u{1F4BB} ZWJ emoji',
       ' \t\u00A0mixed\u2028\u2029 \r\n whitespace\u3000 ',
       'a \u0000 b \u007F c',
+      'e\u0000\u0301 control character between a letter and its mark',
       `${'x'.repeat(59)} \u{1F43A}\u{1F43A}`,
       `${'y'.repeat(59)}e\u0301\u0302`,
       '\u{1F43A}'.repeat(61),

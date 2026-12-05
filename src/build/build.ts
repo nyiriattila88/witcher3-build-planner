@@ -33,16 +33,17 @@ const TOXICITY_THRESHOLD_SKILLS = [
 // The longest build name, in code points, so a name is never cut inside a character.
 export const NAME_LENGTH = 60;
 
-// A name in its one spelling: NFC, whitespace runs as one space, no control characters (Cc only, a
-// ZWJ emoji needs its Cf joiner), trimmed and capped at 60 code points. Taking a control character out
-// can leave two spaces side by side, so they run together again, or a second pass would change it.
+// A name in its one spelling: whitespace runs as one space, no control characters (Cc only, a ZWJ
+// emoji needs its Cf joiner), NFC, trimmed and capped at 60 code points. A removed control character
+// can leave two spaces or a base letter and its mark side by side, so the spaces run together again
+// and NFC comes after, or a second pass would change the name and the decoder would refuse it.
 export const normalizeBuildName = (name: string): string =>
   Array.from(
     name
-      .normalize('NFC')
       .replace(/\s+/gu, ' ')
       .replace(/\p{Cc}/gu, '')
       .replace(/ {2,}/gu, ' ')
+      .normalize('NFC')
       .trim(),
   )
     .slice(0, NAME_LENGTH)

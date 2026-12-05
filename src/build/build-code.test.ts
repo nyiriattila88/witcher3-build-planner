@@ -253,6 +253,15 @@ describe('createBuildCodec', () => {
     expect(decoded?.name()).toBe('\u{1F43A}'.repeat(60));
   });
 
+  it('reads back a name typed with a control character between a letter and its mark', () => {
+    const build = new Build(catalog);
+    build.rename('e\u0000\u0301 Solo');
+
+    const decoded = codec.decode(codec.encode(build));
+
+    expect(decoded?.name()).toBe('\u00E9 Solo');
+  });
+
   it('rejects a name segment that is not one name written the one way', () => {
     const named = (name: string): string => {
       const build = decodeBuild(ALCHEMY_GENERAL_MARKED);

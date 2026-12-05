@@ -1,0 +1,32 @@
+/* The build's name, above the planner tabs */
+
+.build-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.build-name-label {
+  color: var(--label);
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.build-name input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--field-border);
+  background: var(--field);
+  color: var(--gold);
+  font: inherit;
+  font-size: 18px;
+}
+
+.build-name input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}

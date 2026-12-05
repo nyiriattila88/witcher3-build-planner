@@ -63,6 +63,12 @@ A build with a few points gets a code of about a dozen characters, and every bui
 Since 2.13 a code starts with `.`: the General links open both ways since then, so the skills are
 offered pass by pass, as the learned skills open them.
 
+A named build adds a second `.` and the name after the number, as its UTF-8 bytes in base64url. The name
+is not a field of the walk, so a build's number is the same with and without one. A name has one spelling
+(`normalizeBuildName` in `src/build/build.ts`: NFC, single spaces, no control characters, at most 60 code
+points), and a code is accepted only with a name in that spelling, so a named build too has exactly one
+code. The codes written before names have none.
+
 Because the walk follows the data and the rules, changing either changes what existing codes mean. New
 fields are only ever appended at the end (the toxicity plan and then the gear came after the skills,
 mutagens and mutations), and the data lists only grow at their end. Codes made by earlier versions are

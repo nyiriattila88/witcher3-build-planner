@@ -1,6 +1,8 @@
 import { useState, type JSX } from 'react';
 
 type SharePanelProps = {
+  // The build's name, or an empty string.
+  readonly name: string;
   readonly code: string;
   readonly link: string;
   // Takes a build code or a shared link. Returns false when the text holds no build code.
@@ -10,12 +12,13 @@ type SharePanelProps = {
 };
 
 const INTRO =
-  'The code holds the whole build: skill points, slots, mutagens, mutations, the toxicity plan and the gear. The page address carries it too, so a copied link opens the same build.';
+  'The code holds the whole build: its name, skill points, slots, mutagens, mutations, the toxicity plan and the gear. The page address carries it too, so a copied link opens the same build.';
 
 const UNREADABLE =
   'The build code in the page address could not be read, so an empty build opened instead.';
 
 export function SharePanel({
+  name,
   code,
   link,
   onLoad,
@@ -45,6 +48,7 @@ export function SharePanel({
   return (
     <section className="share">
       <label htmlFor="build-code">Build code</label>
+      {name !== '' && <p className="share-name">{name}</p>}
       <div className="share-row">
         <input
           id="build-code"

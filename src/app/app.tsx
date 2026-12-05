@@ -1,7 +1,8 @@
-import { useMemo, useState, type JSX } from 'react';
+import { useEffect, useMemo, useState, type JSX } from 'react';
 import type { BuildCodec } from '../build/build-code';
 import type { Catalog } from '../catalog/catalog';
 import { GAME_VERSION } from '../data/game-version';
+import { BuildNameField } from '../planner/build-name-field';
 import { BuildSummary } from '../planner/build-summary';
 import { applyDiscard, applyDrop } from '../planner/drag-and-drop';
 import { GearPlanner } from '../planner/gear-planner';
@@ -26,6 +27,8 @@ type AppProps = {
 };
 
 const REPOSITORY_URL = 'https://github.com/nyiriattila88/witcher3-build-planner';
+// The title of index.html, which a named build puts its name in front of.
+const TITLE = 'Witcher 3 Remastered Build Planner';
 
 export function App({ catalog, codec, address }: AppProps): JSX.Element {
   const { build, code, link, unreadableAddress, apply, load, reset } = useBuild(
@@ -37,6 +40,11 @@ export function App({ catalog, codec, address }: AppProps): JSX.Element {
   const [tab, setTab] = useState<PlannerTab>(() => tabs[0] ?? { kind: 'mutagens' });
   const [info, setInfo] = useState<InfoTarget>({ kind: 'tab', tab });
   const drag = useDragAndDrop(build, apply);
+  const name = build.name();
+
+  useEffect(() => {
+    document.title = name === '' ? TITLE : `${name} · ${TITLE}`;
+  }, [name]);
 
   const selectTab = (next: PlannerTab): void => {
     setTab(next);
@@ -95,6 +103,7 @@ export function App({ catalog, codec, address }: AppProps): JSX.Element {
         </p>
       </header>
       <main className="planner">
+        <BuildNameField name={name} onChange={apply} />
         <PlannerTabs tabs={tabs} current={tab} build={build} onSelect={selectTab} />
         <div className="totals">
           <span>Total Points Allocated: {build.totalPoints()}</span>
@@ -186,7 +195,13 @@ export function App({ catalog, codec, address }: AppProps): JSX.Element {
             Reset All
           </button>
         </div>
-        <SharePanel code={code} link={link} onLoad={load} unreadableAddress={unreadableAddress} />
+        <SharePanel
+          name={name}
+          code={code}
+          link={link}
+          onLoad={load}
+          unreadableAddress={unreadableAddress}
+        />
       </main>
       <aside className="side">
         <InfoPanel target={info} build={build} catalog={catalog} />

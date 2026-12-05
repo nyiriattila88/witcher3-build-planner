@@ -14,6 +14,8 @@ const ALCHEMY_GENERAL_CODE =
 // The same builds as 2.1 to 2.12 wrote them, without a mark and with every link read one way.
 const COMBAT_SIGNS_UNMARKED = '5yx4ZhzLhrAAYAECABY7';
 const ALCHEMY_GENERAL_UNMARKED = 'OB66AAAcCDjM';
+// The alchemy and general build as the codes since 2.13 write it.
+const ALCHEMY_GENERAL_MARKED = '.OB66AAQMCDjM';
 
 const decodeBuild = (code: string): Build => {
   const build = codec.decode(code);
@@ -214,6 +216,73 @@ describe('createBuildCodec', () => {
 
     expect(build.totalPoints()).toBe(14);
     expect(bonuses).toEqual([600, 7, 100]);
+  });
+
+  it('reads back a named build, accents and an emoji included', () => {
+    const build = decodeBuild(ALCHEMY_GENERAL_MARKED);
+    build.rename('Árvíztűrő witcher \u{1F43A}');
+
+    const code = codec.encode(build);
+    const decoded = decodeBuild(code);
+
+    expect(code.split('.')).toHaveLength(3);
+    expect(code.startsWith(`${ALCHEMY_GENERAL_MARKED}.`)).toBe(true);
+    expect(decoded.name()).toBe('Árvíztűrő witcher \u{1F43A}');
+    expect(fingerprint(decoded)).toBe(fingerprint(build));
+    expect(codec.encode(decoded)).toBe(code);
+  });
+
+  it('reads a code with one mark as a build without a name', () => {
+    expect(decodeBuild(ALCHEMY_GENERAL_MARKED).name()).toBe('');
+  });
+
+  it('opens the codes written before names as builds without a name', () => {
+    const codes = [COMBAT_SIGNS_CODE, COMBAT_SIGNS_UNMARKED, `2.${ALCHEMY_GENERAL_UNMARKED}`];
+
+    const names = codes.map((code) => decodeBuild(code).name());
+
+    expect(names).toEqual(['', '', '']);
+  });
+
+  it('reads back a name of 60 code points', () => {
+    const build = new Build(catalog);
+    build.rename('\u{1F43A}'.repeat(60));
+
+    const decoded = codec.decode(codec.encode(build));
+
+    expect(decoded?.name()).toBe('\u{1F43A}'.repeat(60));
+  });
+
+  it('rejects a name segment that is not one name written the one way', () => {
+    const named = (name: string): string => {
+      const build = decodeBuild(ALCHEMY_GENERAL_MARKED);
+      build.rename(name);
+      return codec.encode(build);
+    };
+    const segment = (name: string): string => named(name).split('.')[2] ?? '';
+    const inputs = [
+      // empty
+      `${ALCHEMY_GENERAL_MARKED}.`,
+      // not base64url
+      `${ALCHEMY_GENERAL_MARKED}.Ab+c`,
+      // the same bytes with padding, and with stray low bits in the last character
+      `${ALCHEMY_GENERAL_MARKED}.${segment('Ab')}=`,
+      `${ALCHEMY_GENERAL_MARKED}.QWJ`,
+      // not UTF-8: a lone continuation byte
+      `${ALCHEMY_GENERAL_MARKED}.gA`,
+      // "a  b", a name that is not in its one spelling
+      `${ALCHEMY_GENERAL_MARKED}.YSAgYg`,
+      // 61 code points
+      `${ALCHEMY_GENERAL_MARKED}.${segment('a'.repeat(60))}YQ`,
+      // a third mark
+      `${named('Solo')}.${segment('Solo')}`,
+      // a name behind the codes written before names
+      `${ALCHEMY_GENERAL_UNMARKED}.${segment('Solo')}`,
+      `2.${ALCHEMY_GENERAL_UNMARKED}.${segment('Solo')}`,
+      `${COMBAT_SIGNS_CODE}.${segment('Solo')}`,
+    ];
+
+    expect(inputs.map((input) => codec.decode(input))).toEqual(inputs.map(() => null));
   });
 
   it('rejects a second spelling of a build', () => {

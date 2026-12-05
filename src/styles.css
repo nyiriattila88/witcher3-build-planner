@@ -2,6 +2,7 @@
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/page.css';
+@import './styles/build-name.css';
 @import './styles/tabs.css';
 @import './styles/skill-tile.css';
 @import './styles/game-tooltip.css';

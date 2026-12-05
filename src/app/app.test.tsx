@@ -31,6 +31,10 @@ const ONE_RANK = codeOf((build) => {
   build.addPoint(MUSCLE_MEMORY);
 });
 
+const NAMED = codeOf((build) => {
+  build.rename('Wolf School');
+});
+
 type Planner = {
   readonly user: UserEvent;
   // Every build code the planner put into the address bar, null for an empty build.
@@ -54,6 +58,8 @@ const openPlanner = (code = ''): Planner => {
 
 const skillNode = (name: string, rank: number): HTMLElement =>
   screen.getByRole('button', { name: `${name}, rank ${rank} of ${MAX_RANK}` });
+
+const nameField = (): HTMLElement => screen.getByRole('textbox', { name: 'Build name' });
 
 const pasteIntoLoad = async (user: UserEvent, text: string): Promise<void> => {
   await user.click(screen.getByRole('textbox', { name: 'Paste a build code' }));
@@ -137,5 +143,41 @@ describe('App', () => {
 
     expect(skillNode('Muscle Memory', 0)).toBeInTheDocument();
     expect(shown.at(-1)).toBeNull();
+  });
+
+  it('puts a typed name into the address and the page title', async () => {
+    const { user, shown } = openPlanner();
+
+    await user.type(nameField(), 'Wolf School');
+
+    expect(shown.at(-1)).toBe(NAMED);
+    expect(document.title).toBe('Wolf School · Witcher 3 Remastered Build Planner');
+  });
+
+  it('shows the name of the address and keeps a space typed after it', async () => {
+    const { user, shown } = openPlanner(NAMED);
+
+    await user.type(nameField(), ' ');
+
+    expect(nameField()).toHaveValue('Wolf School ');
+    expect(screen.getByText('Wolf School')).toHaveClass('share-name');
+    expect(shown.at(-1)).toBe(NAMED);
+  });
+
+  it('shows the name of a pasted build code in place of the one typed', async () => {
+    const { user } = openPlanner();
+    await user.type(nameField(), 'Draft');
+
+    await pasteIntoLoad(user, NAMED);
+
+    expect(nameField()).toHaveValue('Wolf School');
+  });
+
+  it('empties the name on Reset All', async () => {
+    const { user } = openPlanner(NAMED);
+
+    await user.click(screen.getByRole('button', { name: 'Reset All' }));
+
+    expect(nameField()).toHaveValue('');
   });
 });

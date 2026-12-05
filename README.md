@@ -42,8 +42,9 @@ a computer or a phone, with nothing to install.
   glyphword from the Runewright, and the set bonuses of 3 and 6 pieces.
 - **See the totals.** The build summary adds up what the slotted skills, the mutagens and the gear give,
   one line per stat.
-- **Share a build.** The page address carries the whole build, so copying the link shares it. A short
-  build code does the same where a link does not fit.
+- **Name and share a build.** A name of up to 60 characters shows in the browser tab. The page address
+  carries the whole build, its name included, so copying the link shares it. A short build code does the
+  same where a link does not fit.
 - **Use it on a phone.** The trees and the board fit the screen, a tap on a board slot lists what can go
   in, and the page can sit on the home screen with its own icon.
 

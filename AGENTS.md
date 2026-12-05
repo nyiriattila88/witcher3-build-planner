@@ -47,6 +47,12 @@ ESLint checks both, so a wrong import fails `pnpm check`.
   the very end, final first. That keeps the codes of 2.6 (final items only) meaning the same, and the
   runes an item has no socket for are kept in the code too. The pinned codes in `src/build/build-code.test.ts` guard this, never change them to
   make a test pass.
+- **The name is read after the number, never inside it.** A named build adds a second `.` and the
+  name's UTF-8 in base64url behind the number (`src/build/build-code.ts`), only in the `.` codes: the
+  `W3R1.`, unmarked and `2.` codes have no name. A new field goes into the number as above, never into
+  the name section, and a later layout takes a new marker such as `~`. Only a name in the spelling of
+  `normalizeBuildName` (`src/build/build.ts`) decodes, so changing that function can turn away names
+  that were shared before.
 - **The address is the only state.** The build lives in the `build` parameter of the page address
   (`src/app/build-address.ts`), nothing is stored in the browser. A plain address opens an empty build,
   and a 1.x link with the code in its hash is moved into the parameter.

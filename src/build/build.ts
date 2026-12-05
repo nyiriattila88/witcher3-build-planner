@@ -30,6 +30,25 @@ const TOXICITY_THRESHOLD_SKILLS = [
   { skill: 'highTolerance', shares: [0.8, 0.8, 0.8] },
 ] as const;
 
+// The longest build name, in code points, so a name is never cut inside a character.
+export const NAME_LENGTH = 60;
+
+// A name in its one spelling: NFC, whitespace runs as one space, no control characters (Cc only, a
+// ZWJ emoji needs its Cf joiner), trimmed and capped at 60 code points. Taking a control character out
+// can leave two spaces side by side, so they run together again, or a second pass would change it.
+export const normalizeBuildName = (name: string): string =>
+  Array.from(
+    name
+      .normalize('NFC')
+      .replace(/\s+/gu, ' ')
+      .replace(/\p{Cc}/gu, '')
+      .replace(/ {2,}/gu, ' ')
+      .trim(),
+  )
+    .slice(0, NAME_LENGTH)
+    .join('')
+    .trimEnd();
+
 export const slotGroup = (slotIndex: number): number => Math.floor(slotIndex / SLOTS_PER_GROUP);
 
 const isMutagenGroup = (group: number): boolean =>
@@ -52,11 +71,12 @@ export type BuildView = Omit<QueryView<Build>, 'clone' | 'gear' | 'toxicityPlan'
   readonly toxicityPlan: Omit<QueryView<ToxicityPlan>, 'clone'>;
 };
 
-// One character build: skill ranks, slotted skills, mutagens and mutations, with the toxicity plan and the
-// gear it owns.
+// One character build: its name, skill ranks, slotted skills, mutagens and mutations, with the toxicity
+// plan and the gear it owns.
 // Every command leaves the build valid, so callers never have to repair it.
 export class Build {
   readonly #catalog: Catalog;
+  #name = '';
   #ranks = new Map<Skill, number>();
   #slots: (Skill | null)[];
   #mutagens: (MutagenId | null)[] = Array<MutagenId | null>(MUTAGEN_GROUPS).fill(null);
@@ -100,6 +120,7 @@ export class Build {
 
   clone(): Build {
     const copy = new Build(this.#catalog);
+    copy.#name = this.#name;
     copy.#ranks = new Map(this.#ranks);
     copy.#slots = [...this.#slots];
     copy.#mutagens = [...this.#mutagens];
@@ -108,6 +129,15 @@ export class Build {
     copy.#toxicityPlan = this.#toxicityPlan.clone();
     copy.#gear = this.#gear.clone();
     return copy;
+  }
+
+  // The build's name in its one spelling, or an empty string.
+  name(): string {
+    return this.#name;
+  }
+
+  rename(name: string): void {
+    this.#name = normalizeBuildName(name);
   }
 
   // The elixirs and the gear have no rule that reaches back into the build, so they take their commands
@@ -123,6 +153,7 @@ export class Build {
   // Slots and the slotted mutation need points and research, so they need no check of their own.
   isEmpty(): boolean {
     return (
+      this.#name === '' &&
       this.#ranks.size === 0 &&
       this.#researched.size === 0 &&
       this.mutagenCount === 0 &&

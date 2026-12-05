@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.16.0 - 2026-12-05
+
+- Name your build: a name of up to 60 characters goes into the link and the build code with the
+  build, and shows in the browser tab and in the share panel.
+- A name is kept in one spelling: the spaces at its ends go, a run of spaces becomes one, and an
+  accented letter is stored the same way however it was typed, so a name always gives the same link.
+- Links and build codes from before open as they did, without a name.
+
 ## 2.15.0 - 2026-12-05
 
 - The skills and mutations follow patch 5.02, and the header shows game version 5.02.

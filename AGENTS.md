@@ -1,8 +1,9 @@
 # Instructions for AI agents
 
 This file is for anyone changing this repository with an AI assistant or agent. The [README](README.md)
-says what the planner is and [docs/architecture.md](docs/architecture.md) how it is built and run. This
-file records what has to be done after a change, and what is easy to break.
+says what the planner is, [docs/architecture.md](docs/architecture.md) how it is built and run, and
+[docs/adr/](docs/adr/README.md) why it is built this way. This file records what has to be done after a
+change, and what is easy to break.
 
 ## Commands
 
@@ -78,6 +79,13 @@ ESLint checks both, so a wrong import fails `pnpm check`.
 - **The trees and the board keep their pixel layout.** `FitToWidth` scales them down on a narrow screen
   instead of laying them out again, so a position read from the screen, such as where a drag is over the
   board, is divided by that scale before it meets the layout, as `useDragAndDrop` does.
+
+## Decisions
+
+A decision that shapes the code has a record in [docs/adr/](docs/adr/README.md), one decision per file.
+When a decision changes, write a new record or an amendment: the old record keeps its text, and its
+Status line gains a `Superseded by` note that links forward. Check the records that name the old
+decision (`git grep` for its names) before you call the change done.
 
 ## Before you call a change done
 

@@ -16,17 +16,26 @@ must keep opening.
 ## Decision
 
 A named build's code adds a second `.` and the name after the number, `.<number>.<name>`, the name's
-UTF-8 bytes in base64url without padding (`src/build/build-code.ts:15-18,66-81,296-302@ce88d82`). The
-number is written exactly as for the same build without a name. Only the `.` codes have a name section:
-the `W3R1.`, unmarked and `2.` codes open without a name and refuse one
+UTF-8 bytes in base64url without padding (`src/build/build-code.ts:15-18,66-81,296-302@ce88d82`).
+The number is written exactly as for the same build without a name. The number keeps its limit of
+120 characters, and the name section has its own of 320, the base64url of 60 code points of four
+bytes each (`src/build/build-code.ts:22-25@ce88d82`). Only the `.` codes have a name section: the
+`W3R1.`, unmarked and `2.` codes open without a name and refuse one
 (`src/build/build-code.ts:274-283,291@ce88d82`).
 
 The name lives in `Build` (`src/build/build.ts:79,135-141@ce88d82`) and has one spelling,
-`normalizeBuildName`: NFC, every whitespace run as one space, no control characters, trimmed, at most 60
-code points (`src/build/build.ts:33-50@ce88d82`). The decoder accepts a name section only when it is
-canonical base64url of UTF-8 that is a name in that spelling, so a named build too has exactly one code
-(`src/build/build-code.ts:24-25,83-109@ce88d82`). A build with only a name is not empty, so the address
-carries it (`src/build/build.ts:156@ce88d82`).
+`normalizeBuildName`, at most 60 code points after NFC (`src/build/build.ts:33-51@d621162`). It
+applies, in this order: every run of Unicode whitespace becomes one space, the control characters
+(Cc only, a ZWJ emoji keeps its Cf joiner) are removed, the spaces they leave run together again,
+then NFC, a trim, and a cap at 60 code points with a second trim. NFC comes after the control
+characters. With NFC first, `e\u0000\u0301` keeps the control character between the letter and its
+mark, so NFC cannot join them, removing it leaves a decomposed `e\u0301` that a second pass joins,
+and the decoder would refuse a name the encoder wrote (`src/build/build.test.ts:492@d621162`,
+`src/build/build-code.test.ts:256@d621162`). The decoder accepts a name section only when it is
+non-empty, canonical unpadded base64url of valid UTF-8, and a name already in that spelling.
+Anything else refuses the whole code, as a number in a second spelling does, so a named build too
+has exactly one code (`src/build/build-code.ts:83-109@ce88d82`). A build with only a name is not
+empty, so the address carries it (`src/build/build.ts:156@ce88d82`).
 
 The page shows the name in a field above the tabs, in the title of the browser tab and in the share
 panel (`src/planner/build-name-field.tsx:9-40@ce88d82`, `src/app/app.tsx:30-31,44-47,106,199@ce88d82`).
@@ -39,6 +48,8 @@ panel (`src/planner/build-name-field.tsx:9-40@ce88d82`, `src/app/app.tsx:30-31,4
   it would move as the name changes.
 - **The name as percent-encoded text.** A `.` in a name would collide with the mark, and the code would
   leave the base64url alphabet the rest of it uses.
+- **NFC as the first step**, as the first draft of these rules had it. The function is then not
+  idempotent for a control character between a letter and its mark, see the Decision.
 - **Repairing a name on decode** (trimming it, folding its spaces) instead of refusing it. One build
   would then have several codes, which ADR 0003 rules out.
 
@@ -60,10 +71,13 @@ was checked in Chromium at a desktop width and at 375 pixels.
 
 ## Sources
 
-- `src/build/build.ts:33-50,79,135-141,156@ce88d82`
-- `src/build/build-code.ts:15-18,24-25,66-109,274-302@ce88d82`
+- `src/build/build.ts:79,135-141,156@ce88d82`
+- `src/build/build.ts:33-51@d621162`
+- `src/build/build-code.ts:15-18,22-25,66-109,274-302@ce88d82`
 - `src/build/build-code.test.ts:221,235,239,247,256@ce88d82`
+- `src/build/build-code.test.ts:256@d621162`
 - `src/build/build.test.ts:449,477,485@ce88d82`
+- `src/build/build.test.ts:492@d621162`
 - `src/planner/build-name-field.tsx:9-40@ce88d82`
 - `src/app/app.tsx:30-31,44-47,106,199@ce88d82`
 - `AGENTS.md:50-55@ce88d82`

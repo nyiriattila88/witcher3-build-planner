@@ -1,6 +1,8 @@
 # ADR 0003: A build is written as one mixed-radix number with a leading mark
 
-- Status: Accepted (2026-12-05)
+- Status: Accepted (2026-12-05). Amended by
+  [ADR 0014](0014-a-build-name-travels-in-the-build-code-as-its-own-section.md) on 2026-12-05: a named
+  build adds its name after the number.
 - Date: 2026-12-05
 
 ## Context

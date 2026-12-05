@@ -164,6 +164,15 @@ describe('App', () => {
     expect(shown.at(-1)).toBe(NAMED);
   });
 
+  it('shows the name in its one spelling once the field loses the focus', async () => {
+    const { user } = openPlanner();
+    await user.type(nameField(), 'Wolf  School ');
+
+    await user.tab();
+
+    expect(nameField()).toHaveValue('Wolf School');
+  });
+
   it('shows the name of a pasted build code in place of the one typed', async () => {
     const { user } = openPlanner();
     await user.type(nameField(), 'Draft');
